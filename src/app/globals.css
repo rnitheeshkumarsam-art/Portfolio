@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  --bg-espresso: #211710;
+  --bg-brown: #302116;
+  --bg-brown-deep: #1a120c;
+  --accent-gold: #D4AF37;
+  --accent-champagne: #E8D5A3;
+  --text-ivory: #F5EFE3;
+  --text-beige: #BDB09C;
+  --border-gold: rgba(212, 175, 55, 0.22);
+}
+
+@theme inline {
+  --color-background: var(--bg-espresso);
+  --color-foreground: var(--text-ivory);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-code), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #211710;
+  color: #F5EFE3;
+  color-scheme: dark;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #211710;
+  color: #F5EFE3;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  width: 100%;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: #F5EFE3;
+}
+
+/* Custom sleek metallic gold scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #211710;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #D4AF37, #E8D5A3);
+  border-radius: 999px;
+}
+
+/* Glass-like dark brown cards with subtle metallic gold borders */
+.glass-panel {
+  background: rgba(48, 33, 22, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow:
+    0 20px 50px -22px rgba(10, 6, 3, 0.8),
+    inset 0 1px 0 0 rgba(232, 213, 163, 0.08);
+}
+
+.glass-panel-hover {
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow:
+    0 22px 54px -18px rgba(10, 6, 3, 0.85),
+    0 0 28px -10px rgba(212, 175, 55, 0.24),
+    inset 0 1px 0 0 rgba(232, 213, 163, 0.16);
+}
+
+.text-gradient-ai {
+  background: linear-gradient(115deg, #F5EFE3 0%, #E8D5A3 50%, #D4AF37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-neural-grid {
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.03);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 5.5s ease-in-out infinite;
+}
+
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-pulse-glow {
+    animation: none;
+  }
+}
