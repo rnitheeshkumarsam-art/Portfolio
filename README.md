@@ -1,8 +1,17 @@
 # R. Nitheesh Kumar — AI & Machine Learning Engineer Portfolio
 
-A futuristic, interactive personal portfolio built with **Next.js**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lucide React**, and **Three.js**.
+Personal portfolio built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, **Lucide React**, and **Three.js** in a Gold & Dark Espresso design system.
 
-## Running Locally
+## Project Structure
+
+- `src/app/` — Next.js App Router entry (`layout.tsx`, `page.tsx`, `not-found.tsx`, `globals.css`)
+- `src/components/canvas/` — WebGL neural particle background (`NeuralFieldCanvas.tsx`)
+- `src/components/sections/` — Portfolio sections (Hero, About, Education, Skills, Projects, Experience, Certifications, Achievements, Languages, Contact)
+- `src/components/ui/` — Navbar, CustomCursor, MotionSectionStage, SectionTransitionBurst, Footer, UI primitives
+- `src/data/portfolio.ts` — Centralized portfolio data & asset paths
+- `public/` — Portrait cutout (`passport-cutout.png`), Hero backdrop (`134427.jpg`), custom cursor (`cursor.png`), and downloadable resume (`resume/R_Nitheesh_Kumar_Resume.docx`)
+
+## Local Development
 
 ```bash
 npm install
@@ -11,18 +20,8 @@ npm run dev
 
 Open `http://localhost:3000` in your browser.
 
-## Customizing Your Real Assets & Verified Links
+## Deploying to Vercel
 
-All portfolio content is centralized in `src/data/portfolio.ts`:
-
-1. **Personal Photograph (Hero Portrait)**
-   - Place your exact photograph at `public/images/profile.jpg` (or upload it directly in the interactive Hero portrait frame for immediate preview).
-2. **Resume PDF**
-   - Place your PDF at `public/resume/R_Nitheesh_Kumar_Resume.pdf` and set `identity.resumeAvailable: true` in `src/data/portfolio.ts`.
-3. **Contact & Social Links**
-   - Update `contact.email`, `contact.linkedinUrl`, and `contact.githubUrl` in `src/data/portfolio.ts`.
-4. **Project Screenshots, GitHub Repos & Live Demos**
-   - Update `screenshotPath`, `githubUrl`, and `demoUrl` per project in `src/data/portfolio.ts`.
-5. **Experience & Certificate Previews**
-   - Update `experience` duration/responsibilities in `src/data/portfolio.ts` (or edit them directly in the browser UI).
-   - Attach certificate images via `imagePath` in `src/data/portfolio.ts` or upload them in the Certificate Gallery UI.
+1. Connect the GitHub repository (`https://github.com/rnitheeshkumarsam-art/Portfolio.git`) in Vercel (`Add New -> Project`).
+2. Framework preset (`Next.js`), install command (`npm install`), and build command (`npm run build`) are configured automatically via `vercel.json` and `next.config.ts`.
+3. Click **Deploy** — no extra environment variables are required.
