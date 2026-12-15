@@ -4,6 +4,7 @@ import React from "react";
 import { MotionConfig } from "framer-motion";
 import { PageLoader } from "@/components/ui/PageLoader";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { SectionTransitionBurst } from "@/components/ui/SectionTransitionBurst";
 import { Navbar } from "@/components/ui/Navbar";
 import { NeuralFieldCanvas } from "@/components/canvas/NeuralFieldCanvas";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -24,6 +25,7 @@ export function PortfolioApp() {
       <div className="relative min-h-screen bg-[#211710] text-[#F5EFE3]">
         <PageLoader />
         <CustomCursor />
+        <SectionTransitionBurst />
         <NeuralFieldCanvas />
         <Navbar />
 

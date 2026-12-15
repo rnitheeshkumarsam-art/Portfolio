@@ -18,6 +18,8 @@ import {
 import { portfolioConfig } from "@/data/portfolio";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { useSafeReducedMotion } from "@/hooks/useHydrationSafe";
+import { MotionSectionStage } from "@/components/ui/MotionSectionStage";
+import { createDeterministicShards } from "@/lib/motionOrchestrator";
 
 const ACHIEVEMENT_ICONS = {
   hackathon: Trophy,
@@ -33,6 +35,8 @@ const AMBIENT_PARTICLES = [
   { bottom: "16%", right: "18%", size: 6, delay: 0.4, duration: 5.8 },
   { top: "55%", left: "6%", size: 3, delay: 1.8, duration: 4.2 },
 ];
+
+const SLIDE_BURST_SHARDS = createDeterministicShards(14, 0.9);
 
 export function AchievementsSection() {
   const achievements = portfolioConfig.achievements;
@@ -134,25 +138,31 @@ export function AchievementsSection() {
 
   const slideVariants = {
     enter: (dir: 1 | -1) => ({
-      y: prefersReducedMotion ? 0 : dir * 64,
+      y: prefersReducedMotion ? 0 : dir * 92,
       opacity: 0,
-      scale: prefersReducedMotion ? 1 : 0.98,
+      scale: prefersReducedMotion ? 1 : 0.84,
+      rotateX: prefersReducedMotion ? 0 : dir * 18,
     }),
     center: {
       y: 0,
       opacity: 1,
       scale: 1,
+      rotateX: 0,
     },
     exit: (dir: 1 | -1) => ({
-      y: prefersReducedMotion ? 0 : dir * -64,
+      y: prefersReducedMotion ? 0 : dir * -92,
       opacity: 0,
-      scale: prefersReducedMotion ? 1 : 0.98,
+      scale: prefersReducedMotion ? 1 : 1.14,
+      rotateX: prefersReducedMotion ? 0 : dir * -18,
     }),
   };
 
   return (
-    <section id="achievements" className="relative py-16 sm:py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <MotionSectionStage
+      id="achievements"
+      className="py-14 sm:py-20 lg:flex lg:min-h-[calc(100vh-4rem)] lg:flex-col lg:justify-center lg:py-16"
+    >
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 xl:px-16">
         <SectionHeader
           eyebrow="07 // Achievements & Leadership"
           title="Milestones, Recognition &amp; Leadership"
@@ -160,13 +170,7 @@ export function AchievementsSection() {
         />
 
         {/* Interactive Vertical Presentation Stage */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="relative"
-        >
+        <div className="relative">
           <div
             ref={stageRef}
             tabIndex={0}
@@ -174,7 +178,7 @@ export function AchievementsSection() {
             role="region"
             aria-roledescription="vertical achievement showcase"
             aria-label="Achievements and Leadership Showcase. Use Up and Down arrow keys to navigate."
-            className="glass-panel relative overflow-hidden rounded-[2rem] border border-[#D4AF37]/30 bg-[#302116]/85 p-5 shadow-[0_30px_90px_-20px_rgba(10,6,3,0.9),0_0_50px_-25px_rgba(212,175,55,0.22)] outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/75 sm:p-10 lg:p-14"
+            className="glass-panel relative overflow-hidden rounded-[2rem] border border-[#D4AF37]/30 bg-[#302116]/85 p-5 shadow-[0_30px_90px_-20px_rgba(10,6,3,0.9),0_0_50px_-25px_rgba(212,175,55,0.22)] outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/75 sm:p-8 lg:p-11"
           >
             {/* Subtle Atmospheric Gold Backlight */}
             <div
@@ -239,8 +243,44 @@ export function AchievementsSection() {
                 {/* Vertical Slide Stage */}
                 <div
                   aria-live="polite"
-                  className="relative flex min-h-[290px] items-center overflow-hidden sm:min-h-[300px]"
+                  className="relative flex min-h-[240px] items-center overflow-hidden sm:min-h-[260px]"
+                  style={{ perspective: 1000 }}
                 >
+                  {/* Radial particle spark burst on every achievement switch */}
+                  {!prefersReducedMotion && activeIndex >= 0 && (
+                    <div
+                      key={`burst-${current.id}`}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-1/2 left-16 z-0"
+                    >
+                      <motion.span
+                        initial={{ scale: 0.2, opacity: 0.8 }}
+                        animate={{ scale: 2.6, opacity: 0 }}
+                        transition={{ duration: 0.6, ease: "easeOut" }}
+                        className="block h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#FFD700]/70"
+                      />
+                      {SLIDE_BURST_SHARDS.map((shard) => (
+                        <motion.span
+                          key={shard.id}
+                          initial={{ x: 0, y: 0, scale: 1, opacity: 0.95 }}
+                          animate={{
+                            x: shard.dx * 0.7,
+                            y: shard.dy * 0.7,
+                            scale: 0,
+                            opacity: 0,
+                          }}
+                          transition={{
+                            duration: 0.55,
+                            delay: shard.delay,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          style={{ width: shard.size, height: shard.size }}
+                          className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFD700] shadow-[0_0_10px_#FFD700]"
+                        />
+                      ))}
+                    </div>
+                  )}
+
                   <AnimatePresence
                     mode="wait"
                     custom={direction}
@@ -274,7 +314,7 @@ export function AchievementsSection() {
                         </div>
 
                         {/* Title & Description */}
-                        <div className="max-w-3xl">
+                        <div className="max-w-4xl">
                           <h3 className="font-[family-name:var(--font-space)] text-[clamp(1.25rem,3vw,2.25rem)] leading-snug font-bold tracking-tight text-[#F5EFE3]">
                             {current.title}
                           </h3>
@@ -405,8 +445,8 @@ export function AchievementsSection() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
-    </section>
+    </MotionSectionStage>
   );
 }

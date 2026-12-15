@@ -70,7 +70,7 @@ export const portfolioConfig = {
     /**
      * Foreground passport-size portrait and background casual portrait from public/.
      */
-    profileImagePath: "/passport-cutout.png",
+    profileImagePath: "/passport-cutout.png?v=2",
     casualBackgroundImagePath: "/134427.jpg",
     /**
      * Exact uploaded resume stored at public/resume/R_Nitheesh_Kumar_Resume.docx.

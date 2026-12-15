@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { MotionSectionStage } from "@/components/ui/MotionSectionStage";
 
 const EXP_STORAGE_KEY = "rnk_portfolio_experience_v1";
 
@@ -101,8 +102,11 @@ export function ExperienceSection() {
   };
 
   return (
-    <section id="experience" className="relative py-16 sm:py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <MotionSectionStage
+      id="experience"
+      className="py-14 sm:py-20 lg:flex lg:min-h-[calc(100vh-4rem)] lg:flex-col lg:justify-center lg:py-16"
+    >
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 xl:px-16">
         <SectionHeader
           eyebrow="05 // Experience"
           title="Industry Experience"
@@ -110,10 +114,8 @@ export function ExperienceSection() {
         />
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65 }}
+          whileHover={{ y: -4, scale: 1.008 }}
+          transition={{ type: "spring", stiffness: 260, damping: 22 }}
           className="glass-panel glass-panel-hover rounded-3xl p-5 sm:p-8 lg:p-10"
         >
           <div className="flex flex-col justify-between gap-6 border-b border-[#D4AF37]/20 pb-7 lg:flex-row lg:items-center">
@@ -255,6 +257,6 @@ export function ExperienceSection() {
           )}
         </motion.div>
       </div>
-    </section>
+    </MotionSectionStage>
   );
 }

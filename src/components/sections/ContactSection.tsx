@@ -17,6 +17,11 @@ import { portfolioConfig } from "@/data/portfolio";
 import { MagneticWrapper } from "@/components/ui/MagneticButton";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { useSafeReducedMotion } from "@/hooks/useHydrationSafe";
+import {
+  ExplodeCardStage,
+  ModalPortal,
+  MotionSectionStage,
+} from "@/components/ui/MotionSectionStage";
 
 interface FormState {
   name: string;
@@ -104,9 +109,12 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative py-16 sm:py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="glass-panel relative overflow-hidden rounded-[2rem] border border-[#D4AF37]/25 bg-[#302116]/65 p-5 sm:p-10 lg:p-14">
+    <MotionSectionStage
+      id="contact"
+      className="py-14 sm:py-20 lg:flex lg:min-h-[calc(100vh-4rem)] lg:flex-col lg:justify-center lg:py-16"
+    >
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 xl:px-16">
+        <div className="glass-panel relative overflow-hidden rounded-[2rem] border border-[#D4AF37]/25 bg-[#302116]/65 p-5 sm:p-8 lg:p-11">
           {/* Subtle Ambient Gold Backlight */}
           <div
             aria-hidden="true"
@@ -199,7 +207,7 @@ export function ContactSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative space-y-4 lg:col-span-7"
+              className="relative space-y-3.5 lg:col-span-7"
             >
               {/* Subtle vertical animated gold connection spine behind cards */}
               <div
@@ -220,10 +228,13 @@ export function ContactSection() {
               </div>
 
               {/* Card 1: Email Address + Copy Interaction */}
-              <motion.div
-                whileHover={{ y: -2 }}
-                className="relative rounded-2xl border border-[#D4AF37]/25 bg-[#211710]/85 p-4 backdrop-blur-xl transition-all duration-300 hover:border-[#D4AF37]/60 hover:shadow-[0_12px_32px_-12px_rgba(212,175,55,0.22)] sm:p-5"
-              >
+              <ExplodeCardStage index={0} variant="lateral-alternate">
+                <motion.div
+                  whileHover={{ x: 5, y: -3, scale: 1.015 }}
+                  whileTap={{ scale: 0.99 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                  className="relative rounded-2xl border border-[#D4AF37]/25 bg-[#211710]/85 p-4 backdrop-blur-xl transition-all duration-300 hover:border-[#D4AF37]/60 hover:shadow-[0_12px_32px_-12px_rgba(212,175,55,0.22)] sm:p-5"
+                >
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/35 bg-[#302116] text-[#D4AF37]">
@@ -275,17 +286,21 @@ export function ContactSection() {
                     </div>
                   )}
                 </div>
-              </motion.div>
+                </motion.div>
+              </ExplodeCardStage>
 
               {/* Card 2: LinkedIn Profile */}
               {contact.linkedinUrl && (
-                <motion.a
-                  whileHover={{ y: -2 }}
-                  href={contact.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative flex items-center justify-between gap-4 rounded-2xl border border-[#D4AF37]/25 bg-[#211710]/85 p-5 backdrop-blur-xl transition-all duration-300 hover:border-[#D4AF37]/60 hover:shadow-[0_12px_32px_-12px_rgba(212,175,55,0.22)]"
-                >
+                <ExplodeCardStage index={1} variant="lateral-alternate">
+                  <motion.a
+                    whileHover={{ x: 5, y: -3, scale: 1.015 }}
+                    whileTap={{ scale: 0.99 }}
+                    transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                    href={contact.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative flex items-center justify-between gap-4 rounded-2xl border border-[#D4AF37]/25 bg-[#211710]/85 p-5 backdrop-blur-xl transition-all duration-300 hover:border-[#D4AF37]/60 hover:shadow-[0_12px_32px_-12px_rgba(212,175,55,0.22)]"
+                  >
                   <div className="flex min-w-0 items-center gap-4">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/35 bg-[#302116] text-[#D4AF37] transition-colors group-hover:border-[#D4AF37]">
                       <LinkedInIcon className="h-4 w-4" />
@@ -303,18 +318,22 @@ export function ContactSection() {
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/25 bg-[#302116]/70 text-[#E8D5A3] transition group-hover:border-[#D4AF37] group-hover:text-[#FFD700]">
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
-                </motion.a>
+                  </motion.a>
+                </ExplodeCardStage>
               )}
 
               {/* Card 3: GitHub Profile */}
               {contact.githubUrl && (
-                <motion.a
-                  whileHover={{ y: -2 }}
-                  href={contact.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative flex items-center justify-between gap-4 rounded-2xl border border-[#D4AF37]/25 bg-[#211710]/85 p-5 backdrop-blur-xl transition-all duration-300 hover:border-[#D4AF37]/60 hover:shadow-[0_12px_32px_-12px_rgba(212,175,55,0.22)]"
-                >
+                <ExplodeCardStage index={2} variant="lateral-alternate">
+                  <motion.a
+                    whileHover={{ x: 5, y: -3, scale: 1.015 }}
+                    whileTap={{ scale: 0.99 }}
+                    transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                    href={contact.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group relative flex items-center justify-between gap-4 rounded-2xl border border-[#D4AF37]/25 bg-[#211710]/85 p-5 backdrop-blur-xl transition-all duration-300 hover:border-[#D4AF37]/60 hover:shadow-[0_12px_32px_-12px_rgba(212,175,55,0.22)]"
+                  >
                   <div className="flex min-w-0 items-center gap-4">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/35 bg-[#302116] text-[#D4AF37] transition-colors group-hover:border-[#D4AF37]">
                       <GitHubIcon className="h-4 w-4" />
@@ -332,14 +351,17 @@ export function ContactSection() {
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D4AF37]/25 bg-[#302116]/70 text-[#E8D5A3] transition group-hover:border-[#D4AF37] group-hover:text-[#FFD700]">
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
-                </motion.a>
+                  </motion.a>
+                </ExplodeCardStage>
               )}
 
               {/* Card 4: Location */}
-              <motion.div
-                whileHover={{ y: -2 }}
-                className="relative flex items-center gap-4 rounded-2xl border border-[#D4AF37]/25 bg-[#211710]/85 p-5 backdrop-blur-xl transition-all duration-300 hover:border-[#D4AF37]/50"
-              >
+              <ExplodeCardStage index={3} variant="lateral-alternate">
+                <motion.div
+                  whileHover={{ x: 5, y: -3, scale: 1.015 }}
+                  transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                  className="relative flex items-center gap-4 rounded-2xl border border-[#D4AF37]/25 bg-[#211710]/85 p-5 backdrop-blur-xl transition-all duration-300 hover:border-[#D4AF37]/50"
+                >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/35 bg-[#302116] text-[#D4AF37]">
                   <MapPin className="h-4 w-4" />
                 </div>
@@ -351,32 +373,34 @@ export function ContactSection() {
                     {contact.location}
                   </p>
                 </div>
-              </motion.div>
+                </motion.div>
+              </ExplodeCardStage>
             </motion.div>
           </div>
         </div>
       </div>
 
       {/* Interactive "Let's Connect" Quick-Inquiry Modal */}
-      <AnimatePresence>
-        {modalOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setModalOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
-          >
+      <ModalPortal>
+        <AnimatePresence>
+          {modalOpen && (
             <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label="Send a direct message"
-              initial={{ scale: 0.94, opacity: 0, y: 16 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.94, opacity: 0, y: 16 }}
-              onClick={(e) => e.stopPropagation()}
-              className="glass-panel relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl p-6 sm:p-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setModalOpen(false)}
+              className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
             >
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label="Send a direct message"
+                initial={{ scale: 0.94, opacity: 0, y: 16 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.94, opacity: 0, y: 16 }}
+                onClick={(e) => e.stopPropagation()}
+                className="glass-panel relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl p-6 sm:p-8"
+              >
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
@@ -532,8 +556,9 @@ export function ContactSection() {
               )}
             </motion.div>
           </motion.div>
-        )}
-      </AnimatePresence>
-    </section>
+          )}
+        </AnimatePresence>
+      </ModalPortal>
+    </MotionSectionStage>
   );
 }

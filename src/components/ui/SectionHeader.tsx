@@ -24,8 +24,8 @@ export function SectionHeader({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={`mb-9 sm:mb-12 lg:mb-14 ${
-        isCenter ? "mx-auto max-w-3xl text-center" : "max-w-3xl"
+      className={`mb-7 sm:mb-9 lg:mb-10 ${
+        isCenter ? "mx-auto max-w-4xl text-center" : "max-w-4xl"
       }`}
     >
       <div

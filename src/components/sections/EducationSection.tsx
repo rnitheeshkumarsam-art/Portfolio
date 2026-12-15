@@ -5,11 +5,15 @@ import { motion } from "framer-motion";
 import { GraduationCap, Calendar, Award, MapPin } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { ExplodeCardStage, MotionSectionStage } from "@/components/ui/MotionSectionStage";
 
 export function EducationSection() {
   return (
-    <section id="education" className="relative py-16 sm:py-24 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <MotionSectionStage
+      id="education"
+      className="py-14 sm:py-20 lg:flex lg:min-h-[calc(100vh-4rem)] lg:flex-col lg:justify-center lg:py-16"
+    >
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12 xl:px-16">
         <SectionHeader
           eyebrow="02 // Education"
           title="Academic Foundation in AI &amp; ML"
@@ -28,12 +32,10 @@ export function EducationSection() {
           />
 
           {portfolioConfig.education.map((edu, idx) => (
-            <motion.div
+            <ExplodeCardStage
               key={edu.id}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.65, delay: idx * 0.12 }}
+              index={idx}
+              variant="wave-split"
               className="relative mb-10 last:mb-0"
             >
               {/* Glowing gold timeline node */}
@@ -42,7 +44,11 @@ export function EducationSection() {
                 <span className="relative flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#E8D5A3] bg-[#211710] shadow-[0_0_16px_#D4AF37]" />
               </div>
 
-              <div className="glass-panel glass-panel-hover rounded-3xl p-5 sm:p-8 lg:p-10">
+              <motion.div
+                whileHover={{ y: -4, scale: 1.01 }}
+                transition={{ type: "spring", stiffness: 260, damping: 22 }}
+                className="glass-panel glass-panel-hover rounded-3xl p-5 sm:p-8 lg:p-10"
+              >
                 <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
                   <div>
                     <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/35 bg-[#211710]/85 px-3.5 py-1 font-mono text-xs text-[#E8D5A3]">
@@ -84,19 +90,21 @@ export function EducationSection() {
 
                 <div className="mt-7 flex flex-wrap gap-2.5 border-t border-[#D4AF37]/20 pt-6">
                   {edu.focusAreas.map((area) => (
-                    <span
+                    <motion.span
                       key={area}
-                      className="rounded-lg border border-[#D4AF37]/25 bg-[#211710]/75 px-3 py-1.5 text-xs font-medium text-[#E8D5A3]"
+                      whileHover={{ scale: 1.07, y: -2 }}
+                      whileTap={{ scale: 0.94 }}
+                      className="rounded-lg border border-[#D4AF37]/25 bg-[#211710]/75 px-3 py-1.5 text-xs font-medium text-[#E8D5A3] transition-colors hover:border-[#FFD700]/65"
                     >
                       {area}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            </ExplodeCardStage>
           ))}
         </div>
       </div>
-    </section>
+    </MotionSectionStage>
   );
 }

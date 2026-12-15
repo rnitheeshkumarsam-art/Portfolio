@@ -16,7 +16,7 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-[#D4AF37]/20 bg-[#1a120c]/95 py-10 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:px-8">
+      <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:px-10 xl:px-14">
         {/* Identity & Designation */}
         <div className="flex flex-col items-center gap-2 text-center sm:flex-row sm:gap-3 sm:text-left">
           <span className="flex h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[#D4AF37]/70 bg-[#211710] shadow-[0_0_14px_rgba(212,175,55,0.28)]">

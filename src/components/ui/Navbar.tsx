@@ -5,8 +5,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import {
+  PortfolioSectionId,
+  triggerSectionTransition,
+} from "@/lib/motionOrchestrator";
 
-const NAV_ITEMS = [
+const NAV_ITEMS: { id: PortfolioSectionId; label: string }[] = [
   { id: "hero", label: "Home" },
   { id: "about", label: "About" },
   { id: "education", label: "Education" },
@@ -19,7 +23,8 @@ const NAV_ITEMS = [
 ];
 
 export function Navbar() {
-  const [activeId, setActiveId] = useState("hero");
+  const [activeId, setActiveId] = useState<PortfolioSectionId>("hero");
+  const [hoveredId, setHoveredId] = useState<PortfolioSectionId | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -28,7 +33,7 @@ export function Navbar() {
       setScrolled(window.scrollY > 28);
 
       const scrollPos = window.scrollY + window.innerHeight * 0.34;
-      let current = "hero";
+      let current: PortfolioSectionId = "hero";
 
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
@@ -47,8 +52,20 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleLinkClick = (id: string) => {
+  const handleLinkClick = (
+    id: PortfolioSectionId,
+    e?: React.MouseEvent<HTMLElement>
+  ) => {
     setMobileOpen(false);
+    setActiveId(id);
+
+    const rect = e?.currentTarget.getBoundingClientRect();
+    const origin = rect
+      ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+      : undefined;
+
+    triggerSectionTransition(id, origin);
+
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
@@ -62,15 +79,17 @@ export function Navbar() {
           scrolled ? "py-3" : "py-5"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-2 px-3 sm:px-6 lg:px-10 xl:px-14">
           {/* Brand monogram with passport portrait */}
-          <a
+          <motion.a
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.94 }}
             href="#hero"
             onClick={(e) => {
               e.preventDefault();
-              handleLinkClick("hero");
+              handleLinkClick("hero", e);
             }}
-            className="group flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[#D4AF37]/30 bg-[#302116]/85 px-3 py-1.5 backdrop-blur-xl transition-colors hover:border-[#D4AF37]/70 sm:gap-2.5 sm:px-3.5"
+            className="group flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[#D4AF37]/30 bg-[#302116]/85 px-3 py-1.5 backdrop-blur-xl transition-colors hover:border-[#D4AF37]/70 hover:shadow-[0_0_22px_rgba(212,175,55,0.3)] sm:gap-2.5 sm:px-3.5"
           >
             <span className="flex h-8 w-8 shrink-0 overflow-hidden rounded-full border border-[#D4AF37]/80 bg-[#211710] shadow-[0_0_14px_rgba(212,175,55,0.32)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -83,35 +102,48 @@ export function Navbar() {
             <span className="whitespace-nowrap font-[family-name:var(--font-space)] text-[11px] font-semibold tracking-[0.1em] text-gradient-ai sm:text-sm sm:tracking-[0.12em]">
               Nitheesh Kumar
             </span>
-          </a>
+          </motion.a>
 
           {/* Desktop glowing nav pill */}
           <nav
             aria-label="Primary navigation"
+            onMouseLeave={() => setHoveredId(null)}
             className="hidden items-center gap-1 rounded-full border border-[#D4AF37]/25 bg-[#302116]/80 p-1.5 shadow-[0_12px_40px_rgba(10,6,3,0.75)] backdrop-blur-xl lg:flex"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
+              const isHovered = hoveredId === item.id;
               return (
-                <button
+                <motion.button
                   key={item.id}
                   type="button"
-                  onClick={() => handleLinkClick(item.id)}
+                  whileHover={{ y: -2, scale: 1.07 }}
+                  whileTap={{ scale: 0.9 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 22 }}
+                  onMouseEnter={() => setHoveredId(item.id)}
+                  onClick={(e) => handleLinkClick(item.id, e)}
                   className={`relative whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-medium tracking-wide transition-colors xl:px-3.5 xl:text-xs ${
-                    isActive
+                    isActive || isHovered
                       ? "text-[#F5EFE3]"
                       : "text-[#BDB09C] hover:text-[#F5EFE3]"
                   }`}
                 >
+                  {isHovered && !isActive && (
+                    <motion.span
+                      layoutId="nav-hover-halo"
+                      transition={{ type: "spring", stiffness: 420, damping: 28 }}
+                      className="absolute inset-0 -z-10 rounded-full border border-[#FFD700]/45 bg-[#D4AF37]/15 shadow-[0_0_16px_rgba(255,215,0,0.28)]"
+                    />
+                  )}
                   {isActive && (
                     <motion.span
                       layoutId="nav-glow"
                       transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-full border border-[#D4AF37]/55 bg-gradient-to-r from-[#D4AF37]/30 to-[#E8D5A3]/15 shadow-[0_0_18px_rgba(212,175,55,0.28)]"
+                      className="absolute inset-0 -z-10 rounded-full border border-[#D4AF37]/75 bg-gradient-to-r from-[#D4AF37]/35 to-[#E8D5A3]/20 shadow-[0_0_22px_rgba(255,215,0,0.4)]"
                     />
                   )}
                   {item.label}
-                </button>
+                </motion.button>
               );
             })}
           </nav>
@@ -140,17 +172,19 @@ export function Navbar() {
                 <GitHubIcon className="h-4 w-4" />
               </a>
             )}
-            <a
+            <motion.a
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.94 }}
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
-                handleLinkClick("contact");
+                handleLinkClick("contact", e);
               }}
               className="hidden min-h-[44px] items-center gap-2 whitespace-nowrap rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/12 px-4 py-2 text-xs font-semibold tracking-wide text-[#E8D5A3] backdrop-blur-xl transition-all hover:border-[#D4AF37] hover:bg-[#D4AF37]/22 hover:shadow-[0_0_22px_rgba(212,175,55,0.28)] md:inline-flex lg:hidden xl:inline-flex xl:min-h-0"
             >
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#D4AF37] shadow-[0_0_8px_#D4AF37]" />
               Open to AI/ML Roles
-            </a>
+            </motion.a>
 
             <button
               type="button"
@@ -178,10 +212,12 @@ export function Navbar() {
               {NAV_ITEMS.map((item) => {
                 const isActive = activeId === item.id;
                 return (
-                  <button
+                  <motion.button
                     key={item.id}
                     type="button"
-                    onClick={() => handleLinkClick(item.id)}
+                    whileHover={{ scale: 1.03 }}
+                    whileTap={{ scale: 0.94 }}
+                    onClick={(e) => handleLinkClick(item.id, e)}
                     className={`min-h-[44px] rounded-xl px-4 py-2.5 text-left text-sm font-medium transition-all ${
                       isActive
                         ? "border border-[#D4AF37]/50 bg-[#302116] text-[#E8D5A3] shadow-[0_0_16px_rgba(212,175,55,0.18)]"
@@ -189,7 +225,7 @@ export function Navbar() {
                     }`}
                   >
                     {item.label}
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
